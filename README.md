@@ -1,5 +1,5 @@
 > [!CAUTION]
-> This repository is no longer actively maintained. For the latest updates and ongoing development, please visit the new repository at [csvtuda/cypress-xray-plugin](https://github.com/csvtuda/cypress-xray-plugin).
+> This repository is a fork from [csvtuda/cypress-xray-plugin](https://github.com/csvtuda/cypress-xray-plugin).
 
 <h1 align="center">
   <a href="https://qytera-gmbh.github.io/projects/cypress-xray-plugin">
@@ -15,6 +15,7 @@
 
 > A Cypress plugin for Xray integration.
 > Supports Xray Server/DC and Xray Cloud.
+> This repository is a fork from [csvtuda/cypress-xray-plugin](https://github.com/csvtuda/cypress-xray-plugin).
 
 Features include:
 
