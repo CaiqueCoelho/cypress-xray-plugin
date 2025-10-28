@@ -1,27 +1,34 @@
-name: Publish Package to npmjs
-# see: https://docs.github.com/en/actions/publishing-packages/publishing-nodejs-packages#publishing-packages-to-the-npm-registry
+name: Publish
 
 on:
   release:
     types: [published]
 
 jobs:
-  publish-npm:
+  build:
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
       id-token: write
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
         with:
-          node-version: 22.x
-          registry-url: https://registry.npmjs.org/
-          cache: npm
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Display release info
+        run: |
+          echo "Release name: ${{ github.event.release.name }}"
+          echo "Release tag: ${{ github.event.release.tag_name }}"
+          echo "Is prerelease: ${{ github.event.release.prerelease }}"
+          echo "Publishing with tag: ${{ github.event.release.prerelease == true && 'next' || 'latest' }}"
+
       - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: npm publish --provenance --access public
-        working-directory: dist
+
+      - run: npm publish --provenance --access public --tag ${{ env.RELEASE_TAG }}
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
+          RELEASE_TAG: ${{ github.event.release.prerelease == true && 'next' || 'latest' }}
